@@ -2,7 +2,10 @@
 # They only talk to the database through erp.py, and every action is written to the audit log.
 
 import erp
-from explain import explain
+#plain template sentence for the audit log stating the reason
+def explain(agent, action, details):
+    return agent + " did '" + action + "' because " + details + "."
+
 
 PART = "HPC-01"          # the spare part every alert needs
 COST_LIMIT = 50000       # orders above this need a person to approve them
